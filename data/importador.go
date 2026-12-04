@@ -132,7 +132,7 @@ func ImportarNota(n pdf.Nota) ([]Operacao, error) {
 			Ticker:        neg.Titulo,
 			Qtd:           neg.Qtd,
 			ValorUnitario: neg.ValorUnitario,
-			Taxas:         taxa,
+			Taxas:         taxa.Abs(),
 		})
 	}
 
