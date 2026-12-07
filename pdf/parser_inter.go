@@ -45,10 +45,12 @@ func ParseInter(content string) (Nota, error) {
 			    neg = 'Bovespa'
 			   merc = 'VIS'
 			  prazo = TEXT()
-			 titulo = JOIN(REVERSE(ONPN S TEXT(' ') nome))
-			   nome = MATCH(ANYNOT(NL)+)
-			   ONPN = JOIN( ( 'PN' | 'ON' | 'UNT' ) S TEXT(' ') ('ED' S TEXT(' '))? ( 'N2' | 'N1' | 'NM' )
-						  | 'CI' )
+			 titulo = ('[OP]N'r? WS* 'ED?J'r? WS* 'N[M12]'r?)i WS* (compose | '\w+'r)
+			compose = 'SYN PROP TEC'
+			      | 'ISHARES BOVA CI'
+				  | 'IT NOW IDIV CI'
+				  | 'KLABIN S/A'
+				  | 'GERDAU MET'
 			    obs = '@'
 			    qtd = '\d+'r
 				 cv = 'C' | 'V'

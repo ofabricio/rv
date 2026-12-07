@@ -39,9 +39,12 @@ func ParseClear(content string) (Nota, error) {
 			   neg = '1-BOVESPA'
 			  merc = 'VISTA' | 'FRACIONARIO'
 			 prazo = TEXT()
-			titulo = JOIN(ONPN | ('S/A' | '\w+'r) S TEXT(' ') titulo)
-			  ONPN = 'ON' S TEXT(' ') ( 'NM' | 'N1' )
-				   | 'PN' S TEXT(' ') ('EDJ' S TEXT(' '))? ( 'N2' | 'N1' )
+			 titulo = (compose | '\w+'r) WS* ('[OP]N'r? WS* 'ED?J'r? WS* 'N[M12]'r?)i
+			compose = 'SYN PROP TEC'
+			      | 'ISHARES BOVA CI'
+				  | 'IT NOW IDIV CI'
+				  | 'KLABIN S/A'
+				  | 'GERDAU MET'
 			   obs = '@' '#'?
 			   qtd = '\d+'r
 				cv = 'C' | 'V'
