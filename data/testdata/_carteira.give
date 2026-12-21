@@ -27,3 +27,5 @@
 { "Data": "2026-12-02", "Ticker": "KLBN4", "Tipo": "Compra", "Qtd": "500", "ValorUnitario": "3.24", "Taxas": "0.48" }
 { "Data": "2026-12-03", "Ticker": "BBAS3", "Tipo": "Venda", "Qtd":"20", "ValorUnitario": "16.25", "Taxas": "0.08"}
 { "Data": "2026-12-04", "Ticker": "BBDC3", "Tipo": "Venda", "Qtd": "30", "ValorUnitario": "13.29", "Taxas": "0.10" }
+{ "Data": "2026-12-21", "Ticker": "PETR4", "Tipo": "JSCP", "Lucro": "16.71" }
+{ "Data": "2026-12-21", "Ticker": "PETR4", "Tipo": "Dividendos", "Lucro": "47.15" }
